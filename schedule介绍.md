@@ -9,12 +9,16 @@
 ## RandomSchedule
 
 每轮随机调度部分客户端
+
 参数`c_ratio`: 每轮调度的客户端比例
 
 ## RoundRobin
 
 轮询调度客户端
+
 参数`c_ratio`: 每轮调度的客户端比例
 
 ## More
+需要增加特性，可自行继承AbstractSchedule及其子类进行拓展
 
+并在ScheduleCaller里提供调用函数
