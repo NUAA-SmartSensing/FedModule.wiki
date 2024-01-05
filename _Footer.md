@@ -1,1 +1,1 @@
-[Getting Started](https://github.com/desperadoccy/async-FL/wiki/) - [整体流程](https://github.com/desperadoccy/async-FL/wiki/%E6%95%B4%E4%BD%93%E6%B5%81%E7%A8%8B) - [Custom Method](https://github.com/desperadoccy/async-FL/wiki/) - [Contact Us](https://github.com/desperadoccy/async-FL/wiki/)
+[Getting Started](./Home) - [整体流程](./%E6%95%B4%E4%BD%93%E6%B5%81%E7%A8%8B) - [Module Guide](./module_guide) - [Contact Us](./contact)
