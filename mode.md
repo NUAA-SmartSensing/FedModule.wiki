@@ -1,9 +1,8 @@
-## 运行模式
 
-### thread
+## thread
 
-### process
+## process
 
-### timeslice
+## timeslice
 
-### distribute
+## distribute

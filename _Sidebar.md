@@ -4,6 +4,7 @@
 
 ## [Module Guide](./module_guide)
 
+* [Mode](./mode)
 * [Server](./server)
 * [Client](./client)
 * [Loss](./loss)
