@@ -1,6 +1,6 @@
 Welcome to the async-FL wiki!
 
-该wiki还在building中，欢迎大家提出建议，或者直接在issue中提出问题，我会尽快回复。
+该wiki还在building中，欢迎大家提出建议，或者直接在issue中提出问题，我们会尽快回复。
 
 ## Getting started
 

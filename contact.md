@@ -8,6 +8,6 @@
 
 QQ: 527707607
 
-邮箱: desperado@qq.com
+邮箱: [chuyichen@nuaa.edu.cn](mailto:chuyichen@nuaa.edd.cn)
 
 欢迎对项目提出建议～
