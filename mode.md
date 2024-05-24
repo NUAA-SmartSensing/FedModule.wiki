@@ -5,7 +5,7 @@ running_mode_for_client会通过globalvar获取config中的mode参数，根据mo
 ## thread
 
 ```json
-mode: 'thread'
+"mode": "thread"
 ```
 
 默认的运行模式，节省内存，适合对时间不敏感的任务。
@@ -14,7 +14,7 @@ mode: 'thread'
 ## process
 
 ```json
-mode: 'process'
+"mode": "process"
 ```
 
 适合对时间敏感的任务，可以真正的并行。该模式下的每个client均为一个进程，进程之间互不影响，可以真正的并行。
@@ -23,7 +23,7 @@ mode: 'process'
 ## timeslice
 
 ```json
-mode: {
+"mode": {
     "path": "core.TimeSlice.TimeSlice",
     "params": {}
 }
