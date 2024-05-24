@@ -5,10 +5,10 @@
 * [流程](./total#流程)
 * [结构](./total#结构)
 * [config参数解释](./total#config参数解释)
-* [添加新的算法](./total#添加新的算法)
 
 ## [Module Guide](./module_guide)
 
+* [开发模块](./module_guide#开发模块)
 * [Global](./global)
 * [Mode](./mode)
 * [Server](./server)

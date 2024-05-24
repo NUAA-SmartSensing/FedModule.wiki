@@ -22,7 +22,9 @@
 
 ## 开发模块
 
-某些模块由于需要框架参数，我们提供了Factory类以此来为部分模块提供框架的数据。
+在开发模块前，我们需要了解框架中的几个重要工具类，这些工具类可以帮助我们更好的开发模块，剩余的一些请查看[工具类](./utils)。
+我们为开发者在模块中提供了基类`Base_xxx`或者抽象类`Abstract_xxx`，开发者可以通过继承这两者来实现自己的模块。
+其中client模块的基类为`Client`。
 
 ### globalvar
 
@@ -71,3 +73,9 @@ current_t = None
 ```
 
 downlink中的key可以通过`message_queue.put_into_downlink(client_id, key, value)`进行存储，当key不存在时，会自动创建一个`dict`。
+
+### ModuleFindTool
+
+我们通过ModuleFindTool来实现动态加载类。
+
+ModuleFindTool通过`ModuleFindTool.find_class_by_path(path)`来查找类，返回类。
