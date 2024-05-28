@@ -44,4 +44,12 @@ def sleep(sec):
 
 ## distributed
 
+该模式支持分布式系统，目前正在开发中
+
+开发中
+
+## multi_process
+
+该模式会启动多个进程，每个进程中运行多个client，客户端使用thread模式运行。
+
 开发中

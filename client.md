@@ -8,11 +8,14 @@ client模块主要用于模拟联邦学习中的客户端。
 - epochs: 该客户端每次迭代的训练轮数
 - batch_size: 该客户端每次迭代的batch_size
 - loss: 该客户端所使用的损失函数可以自定义使用loss模块中的函数｜loss会通过`lossfactory`创建
-- transform: 该客户端所使用的数据预处理函数｜可以自定义使用transform模块中的函数
-- mu: 该客户端所使用的FedProx算法的参数(由于很多算法都有mu参数，因此放在了基类中)
+- mu: 该客户端所使用的FedProx算法的近端项系数参数(由于很多算法都有mu参数，因此放在了基类中)
 - optimizer: 该客户端所使用的优化器
+- transform: **[optinal]**该客户端所使用的数据预处理函数｜可以自定义使用transform模块中的函数
+- target_transform: **[optinal]**该客户端所使用的标签预处理函数｜可以自定义使用transform模块中的函数
 
 ## 现有类介绍
+
+本节下介绍的参数填写在`params`字段中
 
 ### Client
 

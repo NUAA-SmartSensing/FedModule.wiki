@@ -23,8 +23,7 @@
 ## 开发模块
 
 在开发模块前，我们需要了解框架中的几个重要工具类，这些工具类可以帮助我们更好的开发模块，剩余的一些请查看[工具类](./utils)。
-我们为开发者在模块中提供了基类`Base_xxx`或者抽象类`Abstract_xxx`，开发者可以通过继承这两者来实现自己的模块。
-其中client模块的基类为`Client`。
+我们为开发者在模块中提供了基类`Base_xxx`或者抽象类`Abstract_xxx`（其中client模块的基类为`Client`），开发者可以通过继承这两者来实现自己的模块。具体细节可查看模块的具体文档。
 
 ### globalvar
 
@@ -79,3 +78,17 @@ downlink中的key可以通过`message_queue.put_into_downlink(client_id, key, va
 我们通过ModuleFindTool来实现动态加载类。
 
 ModuleFindTool通过`ModuleFindTool.find_class_by_path(path)`来查找类，返回类。
+
+类的参数传递默认为项目内的类直接传递`config['params']`，第三方类（如`torch`）传递`**config['params']`。
+
+### Caller
+
+如下几个类通过Caller和其父模块解耦，实现可变传参。
+
+- `Update`: `UpdateCaller`
+- `Schedule`: `ScheduleCaller`
+- `Checker`: `CheckerCaller`
+- `Receiver`: `ReceiverCaller`
+- `Group`: `GroupCaller`
+
+如以上模块新增类时，需要传递更多参数，可通过更改Caller进行实现。

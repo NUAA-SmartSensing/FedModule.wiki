@@ -30,3 +30,44 @@ python main.py ../../config.json
 ```
 
 不指定配置文件时，默认使用`../../config.json`。
+
+## 配置文件
+
+本节仅简单介绍，如需深入了解，请优先查看wiki中的[整体概述-结构](./total#结构)及其他相关模块wiki。
+
+### 切换场景
+
+根据需要，替换不同的模块以适应不同的场景。
+
+比如切换数据集，只需修改配置文件中的`dataset`字段即可。
+
+```json
+"dataset": {
+      "path": "dataset.FashionMNIST.FashionMNIST",
+      "params": {}
+    }
+```
+
+比如切换数据分布，只需修改配置文件中的`iid`字段即可。
+
+```json
+"iid": {
+    "beta": 0.5
+}
+```
+
+### 组装算法
+
+根据需要，使用相关的模块组装需要的算法。
+比如FedAvg算法它由以下几个模块组成：
+
+- `server`: `NormalServer` 使用一般服务器类
+- `updater`: `SyncUpdater` 使用同步聚合器
+- `update`: `FedAvg` 使用FedAvg算法
+- `scheduler`: `SyncScheduler` 使用同步调度器
+- `schedule`: `RandomSchedule` 使用随机调度算法
+- `queuemanager`: `SingleQueueManager` 使用单队列管理器
+- `clientmanager`: `NormalClientManager` 使用一般客户端管理器
+- `client`: `NormalClient` 使用一般客户端
+- `dataset`: any数据集
+- 更多一般训练配置不一一赘述

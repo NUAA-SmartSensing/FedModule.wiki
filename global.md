@@ -1,7 +1,6 @@
 global用于控制适用于全局的参数
 
-- `dataset_pre_load` 数据集是否提前加载并共享，用于节省内存以及处理多进程等待io
-- `use_file_system` 用于控制`torch.multiprocessing.set_sharing_strategy('file_system')`
+- `dataset_pre_load` 数据集是否提前加载并共享，用于节省内存以及处理多进程等待io，建议开启。提前加载的数据集以Tensor形式存储在内存中，客户端在初始化时会直接从内存中获取数据集，而不是从io中加载数据集。
 - `mutli_gpu` 是否使用多GPU，如想使用cpu，请运行`export CUDA_VISIBLE_DEVICES=""`
 - `experiment` 实验名称，用于保存实验结果
 - `stale` 客户端的延迟设置，用于模拟客户端的系统异构，详细请跳转[stale](#stale)
@@ -10,8 +9,10 @@ global用于控制适用于全局的参数
   - `params` 数据集类的初始化参数
 - `iid` 数据集分布设置，详细请跳转[iid](#iid)
 - `client_num` 客户端数量
+- `save` **[optinal]** 是否保存实验结果
 - `seed` **[optinal]** 随机数种子，用于完全复现实验，每次实验后会将本次实验的随机数种子添加至config
 - `mode` **[optinal]** 运行模式，详细请跳转[mode](./mode)
+- `use_file_system` **[optinal]** 是否启用`torch.multiprocessing.set_sharing_strategy('file_system')`
 
 ## stale
 
@@ -37,6 +38,20 @@ stale支持三种设置，其一是上述配置文件中提到的
 
 ```json
 "stale": [1, 2, 3, 1, 4]
+```
+
+### 自定义客户端延迟
+
+自行编写特定类，实现`generate_staleness_list`方法，返回延迟列表，通过配置文件中的`path`和`params`进行设置
+
+```json
+"stale": {
+    "path": "stale_generator.stale_generator.stale_generator",
+    "params": {
+        "param1": "value1",
+        "param2": "value2"
+    }
+}
 ```
 
 ## iid
@@ -147,3 +162,17 @@ data的设置比较简单，目前有两种方式，其一为空
 也就是说客户端的数据量范围在400-500，程序会自动平均分配到各标签
 
 数据量分布还较初始，之后将会逐步完善
+
+### 自定义数据分布
+
+继承`data_dist_generator`类，实现相关方法。并通过配置文件中的`path`和`params`进行设置
+
+```json
+"iid": {
+    "path": "data_dist_generator.data_dist_generator.data_dist_generator",
+    "params": {
+        "param1": "value1",
+        "param2": "value2"
+    }
+}
+```
