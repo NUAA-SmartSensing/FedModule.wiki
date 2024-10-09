@@ -1,6 +1,8 @@
-Welcome to the async-FL wiki!
+Welcome to the FedModule wiki!
 
 该wiki还在building中，欢迎大家提出建议，或者直接在issue中提出问题，我们会尽快回复。
+
+![test](https://github.com/NUAA-SmartSensing/FedModule/blob/master/doc/pic/header.png)
 
 ## Getting started
 
@@ -11,8 +13,8 @@ Welcome to the async-FL wiki!
 通过以下命令创建虚拟环境并安装依赖：
 
 ```bash
-conda create -n async-fl python=3.8
-conda activate async-fl
+conda create -n FedModule python=3.8
+conda activate FedModule
 pip install -r requirements.txt
 ```
 
@@ -30,6 +32,14 @@ python main.py ../../config.json
 ```
 
 不指定配置文件时，默认使用`../../config.json`。
+
+如果同时运行多个实验，可能出现`message_queue`端口冲突，可以在`global`下设置：
+
+```json
+"message_queue": {
+    "port": 50001
+}
+```
 
 ## 配置文件
 
