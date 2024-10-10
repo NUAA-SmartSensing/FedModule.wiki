@@ -73,6 +73,19 @@ current_t = None
 
 downlink中的key可以通过`message_queue.put_into_downlink(client_id, key, value)`进行存储，当key不存在时，会自动创建一个`dict`。
 
+#### mq装饰器
+
+现在可以对MQ进行装饰器，以便自定义MQ的行为。
+
+框架内提供对MQ的MQTT封装。
+
+```json
+"message_queue": {
+    "type": "mqtt",
+    "mask_list": ["train_dataset", "test_dataset"]
+},
+```
+
 ### ModuleFindTool
 
 我们通过ModuleFindTool来实现动态加载类。

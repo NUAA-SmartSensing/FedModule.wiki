@@ -13,6 +13,11 @@ global用于控制适用于全局的参数
 - `seed` **[optinal]** 随机数种子，用于完全复现实验，每次实验后会将本次实验的随机数种子添加至config
 - `mode` **[optinal]** 运行模式，详细请跳转[mode](./mode)
 - `use_file_system` **[optinal]** 是否启用`torch.multiprocessing.set_sharing_strategy('file_system')`
+- `message_queue` **[optinal]** 消息队列设置, 详细请跳转[message_queue](./module_guide#message_queue)
+  - `port` **[optinal]** 端口号
+- `mqtt` **[optinal]** mqtt设置 mqtt设置，用于分布式模式下的设备间通信
+  - `host` **[optinal]** mqtt服务器地址
+  - `port` **[optinal]** mqtt服务器端口
 
 ## stale
 
@@ -26,7 +31,7 @@ stale支持三种设置，其一是上述配置文件中提到的
     }
 ```
 
-程序会根据提供的`step`和`list`生成一串随机整数，例如上述代码，程序会生成10个0，10个(0，5)，10个[5,10)......，并会根据`shuffle`判断是否进行打乱。最后将随机数串赋给各客户端，客户端根据数值在每轮训练结束后，自动sleep对应秒。在存储json文件至实验结果时，该设置会自动转为其三。
+程序会根据提供的`step`和`list`生成一串随机整数，例如上述代码，程序会生成10个0，10个(0，5)，10个[5,10)......，并会根据`shuffle`判断是否进行打乱。最后将随机数串赋给各客户端，客户端根据数值在每轮训练结束后，自动sleep对应秒。
 
 其二是设置为false，程序会给各客户端延迟设置为0。
 

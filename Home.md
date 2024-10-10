@@ -31,9 +31,17 @@ cd src/fl
 python main.py ../../config.json
 ```
 
+框架支持运行命令格式如下
+
+```bash
+python main.py [config_file_path] --uid [uid] --mid [mid]
+# or
+python main.py --config [config_file_path] --uid [uid] --mid [mid]
+```
+
 不指定配置文件时，默认使用`../../config.json`。
 
-如果同时运行多个实验，可能出现`message_queue`端口冲突，可以在`global`下设置：
+如果同时运行多个实验，可能出现`message_queue`端口冲突，可以在`global`下更改端口：
 
 ```json
 "message_queue": {
