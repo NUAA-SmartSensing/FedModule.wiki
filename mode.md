@@ -1,6 +1,6 @@
 client的动态类继承结合client_manager组成了我们实现多样的运行模式的基硋。
 
-clietn通过running_mode_for_client函数动态继承不同的模式类，目前支持`thread`、`process`、`timeslice`、`MPMT`四种模式，来实现单个客户端内的运行模式。通过client_manager来实现不同客户端间的组织形式。
+client通过running_mode_for_client函数动态继承不同的模式类，目前支持`thread`、`process`、`MPMT`、`distributed`四种模式，来实现单个客户端内的运行模式。通过client_manager来实现不同客户端间的组织形式。
 
 running_mode_for_client通过`mode`参数控制，它会通过globalvar获取config中的mode参数，根据mode参数选择不同的模式类。因为globalvar将信息存储在了sys.args中，所以保证了client在各个情况下均能获取到config中的mode参数。
 所有的mode均遵循了类线程的设计模式，即有run、join、start等方法，方便client的启动和停止。
@@ -22,48 +22,6 @@ running_mode_for_client通过`mode`参数控制，它会通过globalvar获取con
 
 适合对时间敏感的任务，可以真正的并行。该模式下的每个client均为一个进程，进程之间互不影响，可以真正的并行。
 对内存消耗较大，适合对时间敏感的任务。
-
-## timeslice
-
-```json
-"mode": {
-    "path": "core.TimeSlice.TimeSlice",
-    "params": {}
-}
-```
-
-通过时间片来模拟客户端。需要特定clientmanager以及recevier wrapper的支持，具体开启timeslice模式的方法请查看config下的timeslice.json。
-
-在timeslice模式下，clientmanager会启用一个新进程用来运行所有客户端，启用新进程之后，新进程会对客户端代码进行动态修改，使其sleep函数转为返回sec值的函数，即:
-
-```python
-def sleep(sec):
-    return sec
-```
-
-进而通过ast的方法，将client中所有直接和间接调用delay_simulate函数的地方均替换为生成器，完成这一动态修改后，客户端从一个类线程的类变成了一个生成器函数。
-
-之后该进程会轮询所有的客户端，让客户端运行一个时间片，以此线性方式来模拟客户端的训练过程。
-
-为了使用这一模式，除了在`mode`中设置`timeslice`模式，我们还需要设置client_manager为`TimeSliceClientManager`，并且为`receiver`设置成装饰器。
-
-```json
-"client_manager": {
-"path": "clientmanager.TimeSliceClientManager.TimeSliceClientManager"
-}
-```
-
-```json
-"receiver": {
-"path": "receiver.TimeSliceReceiverWrapper.TimeSliceReceiverWrapper",
-    "params": {
-        "path": "receiver.NormalReceiver.NormalReceiver",
-        "params": {}
-    }
-}
-```
-
-`TimeSliceReceiverWrapper`通过设置多个事件来同步服务器和客户端之间的运行关系，以此来模拟时间片的运行模式。
 
 ## MPMT
 
