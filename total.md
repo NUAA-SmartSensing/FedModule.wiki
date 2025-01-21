@@ -2,7 +2,7 @@
 
 ## 流程
 
-客户端的底层实现由mode决定，目前支持`thread`、`process`、`timeslice`三种模式，用户可以根据自己的需求选择不同的模式。模式区别请查看[mode](./mode)。
+客户端的底层实现由mode决定，目前支持`thread`、`process`、`MPMT`、`distibuted`三种模式，用户可以根据自己的需求选择不同的模式。模式区别请查看[mode](./mode)。
 
 服务器有三个线程，分别是`updater`, `scheduler` 和 `data getter`, 他们的作用分别是：
 
@@ -48,7 +48,7 @@
 
     6.9 收录训练结果
 8. `client_manager`向所有客户端发送终止信号，等待所有客户端结束
-9.  保存训练数据至`本地`/`wandb`
+9. 保存训练数据至`本地`/`wandb`
 
 ## 结构
 
